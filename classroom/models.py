@@ -19,7 +19,7 @@ class Mark(models.Model):
     student = models.ForeignKey(
         Student,
         on_delete=models.CASCADE,
-        related_name="marks"   # 👈 ADD THIS LINE
+        related_name="marks"   
     )
     subject = models.CharField(max_length=100)
     score = models.IntegerField()
@@ -33,6 +33,7 @@ class QuizResult(models.Model):
     subject = models.CharField(max_length=100)
     marks = models.IntegerField()
     date = models.DateField(auto_now_add=True)
+
 
 
 
