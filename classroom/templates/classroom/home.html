@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Teaching Assistant</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg,#4e73df,#1cc88a);
+            color:white;
+        }
+
+        /* NAVBAR */
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:15px 50px;
+            background:rgba(0,0,0,0.25);
+            backdrop-filter: blur(8px);
+        }
+
+        .logo{
+            font-size:22px;
+            font-weight:bold;
+            letter-spacing:1px;
+        }
+
+        .nav-links{
+            display:flex;
+            align-items:center;
+            gap:20px;
+        }
+
+        .nav-links a{
+            text-decoration:none;
+            color:white;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+            color:#ffd700;
+        }
+
+        .btn{
+            padding:8px 18px;
+            border-radius:6px;
+            font-weight:bold;
+            border:none;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .btn-login{
+            background:transparent;
+            border:2px solid white;
+            color:white;
+        }
+
+        .btn-login:hover{
+            background:white;
+            color:#4e73df;
+        }
+
+        .btn-logout{
+            background:#ff4b5c;
+            color:white;
+        }
+
+        .btn-logout:hover{
+            background:#e63e50;
+        }
+
+        /* HERO SECTION */
+        .hero{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:85vh;
+            text-align:center;
+            padding:20px;
+        }
+
+        .hero-content{
+            max-width:650px;
+        }
+
+        .hero h1{
+            font-size:42px;
+            margin-bottom:20px;
+        }
+
+        .hero p{
+            font-size:18px;
+            margin-bottom:30px;
+        }
+
+        .primary{
+            background:white;
+            color:#4e73df;
+            padding:12px 25px;
+            border-radius:8px;
+            text-decoration:none;
+            font-weight:bold;
+            display:inline-block;
+            transition:0.3s;
+        }
+
+        .primary:hover{
+            background:#f8f9fc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">AI Teaching Assistant</div>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'add_student' %}">Add Student</a>
+            <a href="{% url 'student_list' %}">View Students</a>
+
+            {% if user.is_authenticated %}
+                <span>Welcome {{ user.username }}</span>
+
+                <form action="{% url 'logout' %}" method="POST" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-logout">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">
+                    <button class="btn btn-login">Teacher Login</button>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Smart AI Support for Multi-Grade Classrooms</h1>
+
+            <p>
+                Empower teachers to manage multiple grade levels,
+                track student performance, and improve learning outcomes
+                with intelligent insights.
+            </p>
+
+            <a href="{% url 'add_student' %}" class="primary">
+                Add Student
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
